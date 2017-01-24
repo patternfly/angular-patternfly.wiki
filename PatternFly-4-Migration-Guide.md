@@ -1,14 +1,14 @@
-= PatternFly 4 Migration Guide
+# PatternFly 4 Migration Guide
 This wiki page will detail changes required to migrate your Angular-PatternFly changes from from PatternFly 3 to PatternFly 4.
 
-== Dependency management
-=== npm
+## Dependency management
+### npm
 
-=== bower
+### bower
 
-== Directive to Component Re-factor
+## Directive to Component Re-factor
 
-== Directives removed
+## Directives removed
 
-== Optional jQuery dependency
+## Optional jQuery dependency
 
