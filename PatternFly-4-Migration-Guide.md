@@ -17,12 +17,17 @@ Upgrade your PatternFly dependency using the bower command:
 In PatternFly 4 the Angular 1.x directives were refactored to Angular 1.5+ components.  The naming convention has remaing the same, but all attribute directives will need to be changed to component tags, as in:
 
 ```
-<<div pf-about-modal ...></div>
+<div pf-about-modal ...></div>
 ```
 would become:
 ```
 <pf-about-modal ...></pf-about-modal>
 ```
+Exceptions (these are still attribute directives):
+* pfRemainingCharsCount
+* pfFocused
+* pfValidation
+* pfFixedAccordion
 
 A list of all PatternFly 4 components and their attributes can be seen in the Angualr-PatternFly docs:
 http://www.patternfly.org/angular-patternfly/
