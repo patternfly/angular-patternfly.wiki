@@ -10,7 +10,7 @@ $ npm install --save patternfly@next
 ### bower
 Upgrade your PatternFly dependency using the bower command:
 ```
-bower install --save patternfly#latest
+bower install --save patternfly#4.0.0-alpha
 ```
 
 ## Directive to Component Re-factor
