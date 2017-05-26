@@ -35,7 +35,7 @@ A list of all PatternFly 4 components and their attributes can be seen in the An
 http://www.patternfly.org/angular-patternfly/
 
 # Directives removed
-In PatternFly 4, three directives have been removed:
+In PatternFly 4, two directives have been removed:
 
 * pfDatepicker - this can be replaced with Angular UI Bootstrap's uibDatepicker
 * pfDateTimepicker - currently there is no non-jquery support for this component
