@@ -34,7 +34,6 @@ http://www.patternfly.org/angular-patternfly/
 # Directives removed
 In PatternFly 4, three directives have been removed:
 
-* pfSelect - this can be replace with Angular UI Boostrap's uibDropdown
 * pfDatepicker - this can be replaced with Angular UI Bootstrap's uibDatepicker
 * pfDateTimepicker - currently there is no non-jquery support for this component
 
