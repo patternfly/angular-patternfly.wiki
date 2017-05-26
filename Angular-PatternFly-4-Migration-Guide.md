@@ -45,8 +45,8 @@ In PatternFly 4, the following components have been added:
 
 * pfTableView - basic table with checkbox selection of rows, select all, pagination, row actions, etc...  Can be used with pfToolbar to also use filtering, batch actions, and view switching (between list, card, and table views).
 * pfCanvasEditor - drag and drop items from a toolbox onto the canvas.  Drag items to rearrange them on the canvas.  Items can be connected to each other.
-* pfDonutChart - Shows relationship of a set of values to a Whole.
-* pfEmptyState - Configurable empty state for List, Canvas, and Table views. 
+* pfDonutChart - Shows relationship of a set of values to a whole.
+* pfEmptyState - Configurable empty state for List, Card, and Table views. 
 
 # Optional jQuery dependency
 The angular patternfly code has been adjusted to use the non-JQuery patternfly settings. To keep this jQuery independence, include only `patternfly-settings.js` rather than `patternfly.js`.
