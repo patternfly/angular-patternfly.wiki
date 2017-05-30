@@ -4,12 +4,12 @@ This wiki page will detail changes required to migrate your Angular-PatternFly a
 ## npm
 Upgrade your PatternFly dependency using the npm command: 
 ```
-$ npm install --save patternfly@next
+npm install --save angular-patternfly@4.0.0
 ```
 ## bower
 Upgrade your PatternFly dependency using the bower command:
 ```
-bower install --save patternfly#3.25.0
+bower install --save angular-patternfly#4.0.0
 ```
 
 ## angular-ui-bootstrap
