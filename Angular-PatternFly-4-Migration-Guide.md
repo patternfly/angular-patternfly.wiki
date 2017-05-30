@@ -16,7 +16,7 @@ bower install --save angular-patternfly#4.0.0
 Angular-PatternFly v4.0.0 updates it's angular-ui-bootstrap dependency to v2.3.x.  Post angular-ui-bootstrap v0.14.0 all angular-ui-bootstrap components are prefixed with 'uib-'.  Angular-patternfly v4.0.0 has prefixed all of it's angular-ui-bootstrap components.  You may have to prefix angular-ui-bootstrap components in your application.  Please see [Prefix Migration Guide](https://github.com/angular-ui/bootstrap#prefix-migration-guide) for more information.
 
 # Directive to Component Re-factor
-In PatternFly 4 the Angular 1.x directives were refactored to Angular 1.5+ components.  The naming convention has remaing the same, but all attribute directives will need to be changed to component tags, as in:
+In Angular-PatternFly 4 the Angular 1.x directives were refactored to Angular 1.5+ components.  The naming convention has remaing the same, but all attribute directives will need to be changed to component tags, as in:
 
 ```
 <div pf-about-modal ...></div>
