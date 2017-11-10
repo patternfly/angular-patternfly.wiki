@@ -7,7 +7,9 @@ You will need to install a JetBrains browser plug-in/extension.  I use this [Jet
 
 2. `grunt serve` or click on ‘serve’ in [WebStorm’s Grunt panel](#run-grunt-tasks-within-webstorm).
 
-3. Run -> Debug… -> ‘ngdocs’.  Should launch a second browser window with top yellow debug bar.
+3. Run -> Debug… -> ‘ngdocs’.  Should launch a second browser window with top yellow debug bar which says "JetBrains IDE Support" is debugging this browser”:
+
+![image_2](https://user-images.githubusercontent.com/12733153/32673922-fa400704-c61e-11e7-9b96-06df9262f7fe.png)
 
 4. Open up `docs/grunt-scripts/angular-patternfly.js` which is a single file which contains all the angular-patternfly components, find component code, set breakpoint.
 
