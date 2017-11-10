@@ -1,5 +1,20 @@
-## How to Debug Unit Tests in WebStorm
+## How to Debug Angular-PatternFly Components in WebStorm
 
+You will need to install a JetBrains browser plug-in/extension.  I use this [JetBrains Chrome Extension](https://chrome.google.com/webstore/detail/jetbrains-ide-support/hmhgeddbohgjknpmjagkdomcpobmllji?utm_source=chrome-app-launcher-info-dialog)
+
+1. Run -> Edit Configuration… -> "+" Javascript:
+![image](https://user-images.githubusercontent.com/12733153/32674222-6255f320-c620-11e7-8dd7-d85478d89e79.png)
+
+2. `grunt serve` or click on ‘serve’ in [WebStorm’s Grunt panel](#run-grunt-tasks-within-webstorm).
+
+3. Run -> Debug… -> ‘ngdocs’.  Should launch a second browser window with top yellow debug bar.
+
+4. Open up `docs/grunt-scripts/angular-patternfly.js` which is a single file which contains all the angular-patternfly components, find component code, set breakpoint.
+
+5. In the browser with the yellow debug bar, click on the ngDoc example for the component.  Should stop at breakpoint in component:
+![image_4](https://user-images.githubusercontent.com/12733153/32673920-fa1b1e30-c61e-11e7-966c-c54a107760e1.png)
+
+## How to Debug Unit Tests in WebStorm
 
 You will need to install a JetBrains browser plug-in/extension.  I use this [JetBrains Chrome Extension](https://chrome.google.com/webstore/detail/jetbrains-ide-support/hmhgeddbohgjknpmjagkdomcpobmllji?utm_source=chrome-app-launcher-info-dialog)
 
@@ -20,20 +35,6 @@ You will need to install a JetBrains browser plug-in/extension.  I use this [Jet
 In WebStorm it should stop on the breakpoint:
 
 ![image_3](https://user-images.githubusercontent.com/12733153/32673921-fa2ac556-c61e-11e7-8c66-db79525355ba.png)
-
-## How to Debug Angular-PatternFly Components in WebStorm
-
-1. Run -> Edit Configuration… -> "+" Javascript:
-![image](https://user-images.githubusercontent.com/12733153/32674222-6255f320-c620-11e7-8dd7-d85478d89e79.png)
-
-2. `grunt serve` or click on ‘serve’ in [WebStorm’s Grunt panel](#run-grunt-tasks-within-webstorm).
-
-3. Run -> Debug… -> ‘ngdocs’.  Should launch a second browser window with top yellow debug bar.
-
-4. Open up `docs/grunt-scripts/angular-patternfly.js` which is a single file which contains all the angular-patternfly components, find component code, set breakpoint.
-
-5. In the browser with the yellow debug bar, click on the ngDoc example for the component.  Should stop at breakpoint in component:
-![image_4](https://user-images.githubusercontent.com/12733153/32673920-fa1b1e30-c61e-11e7-966c-c54a107760e1.png)
 
 ## How to Debug Component and NgDoc example code in Chrome
 
