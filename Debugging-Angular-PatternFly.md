@@ -11,7 +11,7 @@ You will need to install a JetBrains browser plug-in/extension.  I use this [Jet
 
 ![image_2](https://user-images.githubusercontent.com/12733153/32673922-fa400704-c61e-11e7-9b96-06df9262f7fe.png)
 
-4. Open up `docs/grunt-scripts/angular-patternfly.js` which is a single file which contains all the angular-patternfly components, find component code, set breakpoint.
+4. Open up `docs/grunt-scripts/angular-patternfly.js` which is a single file which contains all the angular-patternfly components, find component code, set breakpoint by clicking in left hand gutter, next to line you want to WebStorm to break for.
 
 5. In the browser with the yellow debug bar, click on the ngDoc example for the component.  Should stop at breakpoint in component:
 ![image_4](https://user-images.githubusercontent.com/12733153/32673920-fa1b1e30-c61e-11e7-966c-c54a107760e1.png)
