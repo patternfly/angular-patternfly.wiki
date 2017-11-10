@@ -46,7 +46,8 @@ In WebStorm it should stop on the breakpoint:
 2. In Chrome, left click -> Inspect -> Sources Tab.  Open up `grunt-scripts\angular-patternfly.js` which is a single file which contains all the angular-patternfly components.  Search for a component and set a breakpoint in the file, then click on that component’s ngDoc link, should stop at breakpoint. 
 ![image](https://user-images.githubusercontent.com/12733153/32674554-c18738d0-c621-11e7-9e8e-34651deb8f61.png)
 
-**_Note_**: this is the source code for the component, to debug ngDoc example code see [How to Debug ngDoc example code in Chrome](#how- to-debug-ngDoc-example-code-in-chrome)
+**_Note_**: this is the source code for the component, to debug ngDoc example code see 
+[How to Debug ngDoc example code in Chrome](#how-to-debug-ngDoc-example-code-in-chrome)
 
 ### How to Debug ngDoc example code in Chrome
 
