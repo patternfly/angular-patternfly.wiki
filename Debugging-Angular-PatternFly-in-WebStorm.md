@@ -26,7 +26,7 @@ In WebStorm it should stop on the breakpoint:
 1. Run -> Edit Configuration… -> "+" Javascript:
 ![image](https://user-images.githubusercontent.com/12733153/32674222-6255f320-c620-11e7-8dd7-d85478d89e79.png)
 
-2. `grunt serve` or click on ‘serve’ in [WebStorm’s Grunt panel](#Run-Grunt-Tasks-within-WebStorm).
+2. `grunt serve` or click on ‘serve’ in [WebStorm’s Grunt panel](#run-grunt-tasks-within-webstorm).
 
 3. Run -> Debug… -> ‘ngdocs’.  Should launch a second browser window with top yellow debug bar.
 
@@ -41,14 +41,18 @@ In WebStorm it should stop on the breakpoint:
 
 *Note: This is an alternative to debugging the component in WebStorm as described in previous section.*
 
-1. angular-patternfly> grunt serve
+1. angular-patternfly> `grunt serve`
 
-2. In Chrome, left click -> Inspect -> Sources Tab.  Open up grunt-scripts\angular-patternfly.js which is a single file which contains all the angular-patternfly components.  Search for a component and set a breakpoint in the file, then click on that component’s ngDoc link, should stop at breakpoint.  **_Note_**: this is the source code for the component, to debug ngDoc example code see [How to Debug ngDoc example code in Chrome](#bookmark=id.lm0lpi56d6e3)
+2. In Chrome, left click -> Inspect -> Sources Tab.  Open up `grunt-scripts\angular-patternfly.js` which is a single file which contains all the angular-patternfly components.  Search for a component and set a breakpoint in the file, then click on that component’s ngDoc link, should stop at breakpoint. 
+![image](https://user-images.githubusercontent.com/12733153/32674554-c18738d0-c621-11e7-9e8e-34651deb8f61.png)
+
+**_Note_**: this is the source code for the component, to debug ngDoc example code see [How to Debug ngDoc example code in Chrome](#how- to-debug-ngDoc-example-code-in-chrome)
 
 ### How to Debug ngDoc example code in Chrome
 
 1. The ngDoc example code is actually commented out in the source files, so we can’t set a breakpoint there.  To actually set a breakpoint in the ngDoc example for the component you must first click on it’s link in the ngDocs, once that is done you’ll notice a new Javascript file is generated for that ngDoc under Sources -> (no domain).  Click on the new js partial file which was just generated and set a breakpoint.  Now reload the ngDoc example, breakpoint should be hit:
 
+![image](https://user-images.githubusercontent.com/12733153/32674657-23117232-c622-11e7-8754-8e2ab175d49f.png)
 
 ## Run Grunt Tasks within WebStorm
 
