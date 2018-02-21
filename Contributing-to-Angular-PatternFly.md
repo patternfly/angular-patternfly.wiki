@@ -1,0 +1,46 @@
+## Prerequisites
+Install [Git](https://git-scm.com/downloads) locally
+
+Review [Git Tutorial](https://try.github.io/levels/1/challenges/1)
+
+## Clone The Angular-PatternFly repo
+This clones/copies the code in the remote ‘master’ branch of the angular-patternfly git repo., locally:
+```
+mkdir repos
+cd repos
+git clone git@github.com:patternfly/angular-patternfly.git
+cd angular-patternfly
+angular-patternfly> ls
+bower.json                Gruntfile.js             index.js    src     test
+```
+This is a copy of the code in angular-patternfly#master branch.
+Your local branch is also called 'master'
+```
+angular-patternfly>git branch
+* master
+```
+```
+angular-patternfly>git status
+On branch master
+Your branch is up-to-date with 'origin/master'.
+nothing to commit, working tree clean
+```
+Wait, what's this `origin` thing?  `origin` is referring to the remote branch which your local `master` branch is tracking against. 
+```
+git remote -v
+origin	git@github.com:patternfly/angular-patternfly.git (fetch)
+origin	git@github.com:patternfly/angular-patternfly.git (push)
+```
+Basically, when git status says `Your branch is up-to-date with 'origin/master'` it means "Your [local] branch is up-to-date with [the remote branch `git@github.com:patternfly/angular-patternfly.git`]".  In the next section, we'll create a dev branch, make some code changes, and push those changes up to your remote forked (copy of) the angular-patternfly repo.
+
+## Fork The Angular-PatternFly repo
+
+Fork'ing a repo. makes a remote copy of a repo., kind of your online copy/sandbox of the original repo.   This is different from Cloning a repo., which also creates a copy, but that copy is downloaded to your local machine, whereas Forking a repo., creates a remote/online copy in GitHub.
+
+Goto https://github.com/patternfly/angular-patternfly and click on the Fork button:
+
+![image](https://user-images.githubusercontent.com/12733153/36499398-19cc9e84-170f-11e8-806c-c446fd6435c8.png)
+
+## Review a Developer’s Code
+
+To run/review a developers code for a PR they created you’ll need to first add their forked a-pf repo
