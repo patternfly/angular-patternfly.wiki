@@ -3,8 +3,8 @@ Install [Git](https://git-scm.com/downloads) locally
 
 Review Interactive [Git Tutorial](https://try.github.io/levels/1/challenges/1)
 
-## Clone The Angular-PatternFly repo
-This clones/copies the code in the remote ‘master’ branch of the angular-patternfly git repo., locally:
+## Download The Angular-PatternFly repo. code to your local machine
+```git clone``` copies/downloads the code in the remote ‘master’ branch of the angular-patternfly git repo., locally to your machine:
 ```
 mkdir repos
 cd repos
@@ -32,7 +32,7 @@ git remote -v
 origin	git@github.com:patternfly/angular-patternfly.git (fetch)
 origin	git@github.com:patternfly/angular-patternfly.git (push)
 ```
-Basically, when git status says `Your branch is up-to-date with 'origin/master'` it means "Your [local] branch is up-to-date with [the remote branch `git@github.com:patternfly/angular-patternfly.git`]".  In the next section, we'll create a dev branch, make some code changes, and push those changes up to your remote forked (copy of) the angular-patternfly repo.
+Basically, when git status says `Your branch is up-to-date with 'origin/master'` it means "Your [local] branch [master in this case] is up-to-date with [the remote branch `git@github.com:patternfly/angular-patternfly.git`]".  In the next section, we'll create a dev branch, make some code changes, and push those changes up to your remote forked (copy of) the angular-patternfly repo.
 
 ## Making Changes
 
@@ -65,7 +65,7 @@ Untracked files:
 
 nothing added to commit but untracked files present (use "git add" to track)
 ```
-We created a new file, but it is 'untracked' and Git doesn't know anything about it, yet.  So let's follow the instructions ad do a ```git add```
+We created a new file, but it is 'untracked' and Git doesn't know anything about it, yet.  So let's follow the instructions and do a ```git add```
 ```
 git add mynewcode.js 
 angular-patternfly>git status
@@ -91,6 +91,15 @@ Now the file is committed.  Notice the commit message is formbated as `fix(pfFoo
     perf(...)  would equal <b>5</b>.0.0  - major release
     chore(...) would equal 4.1.4  - no version bump
 </pre>
+You should now be able to see your commit in your local git log:
+```
+angular-patternfly>git log --oneline
+f46ccdb8 (HEAD -> myNewFeatureOrFix, dave/myNewFeatureOrFix) fix(pfFooBar): I fixed some stuff
+0012ea6c (dave/pfTableView_sorting, pfTableView_sorting, master) fix(pfTableView): Fixed sort col when show/hiding checkbox col
+...
+...
+```
+The first line is your new commit, the following lines are whatever was in `origin/master` when you last rebased.
 
 ## Post Your Code for Review
 
@@ -108,7 +117,7 @@ Goto https://github.com/patternfly/angular-patternfly and click on the Fork butt
 
 ![image](https://user-images.githubusercontent.com/12733153/36499398-19cc9e84-170f-11e8-806c-c446fd6435c8.png)
 
-On the next screen choose your github username to create the fork under.   Once the fork is done, you should see your forked repo.  It's title will be '<your-github-username>/angular-patternfly....forked from patternfly/angular-patternfly.
+On the next screen choose your github username/profile to create the fork under.   Once the fork is done, you should see your forked repo.  It's title will be `<your-github-username>/angular-patternfly....forked from patternfly/angular-patternfly`.
 
 ![image](https://user-images.githubusercontent.com/12733153/36543443-c6318548-17b1-11e8-91c4-7aef424faacf.png)
 
@@ -168,6 +177,37 @@ Or you can always goto https://github.com/patternfly/angular-patternfly/pulls, c
 * Check off items in the checklist which apply.  For example, if you have attached screenshots or updated unit tests.   For visual changes be sure to add Chris and/or Coleen.
 * When done, click on the green "Create pull request" button.  This will create the PR and the Reviewers will be notified.
 
+### Iterating on a Pull Request
+
+Unless you are a flawless coder like myself :-) , reviewers are bound to comment and request changes for your PR.  Make and commit additional changes locally.  You can ```push -f <fork-name>``` to get these new commits up to your fork  -the PR will automatically detect changes in the fork.   
+
+Once the PR has been reviewed and approved by at least two reviewers:
+
 ## Review a Developer’s Code
 
-To run/review a developers code for a PR they created you’ll need to first add their forked a-pf repo. as a remote for your local angular-patternfly repo....
+If you have been assigned as a Reviewer on a PR, you can add comments under the "Conversation" tab, or click on the "Files changed" tab and add comments to individual lines or Approve or Request Changes for the entire PR:
+
+![image](https://user-images.githubusercontent.com/12733153/36551961-c7a4e55e-17c6-11e8-9f8c-8bdf278b2bae.png)
+
+Ideally, in addition to reviewing the code, devs should download and run the PR's code, and test changes in angular-patternfly's ngDocs.
+
+To run/review a developers code for a PR they created you’ll need to first add their forked a-pf repo. as a remote for your local angular-patternfly repo.  If I wanted to run Nicole's PR code, I would:
+```
+git remote add nicole git@github.com:nicolethoen/angular-patternfly.git  (one time step)
+git fetch nicole  
+git checkout nicole/<pr-branch>
+```
+This puts you in a 'detached HEAD' state, meaning you are on a temporary branch.  If the PR has changed dependencies be sure to `npm install` & `bower install`.  To run and see the code changes in action, execute `grunt build` and `grunt serve`.  This will bring up the angular-patternfly ngDocs with these PR changes. 
+
+If you want to make the branch more permanent, execute:
+```
+ git checkout -b <new-branch-name>
+```
+Then if the PR's code changes, you can simply execute the following to get the latest PR code changes:
+```
+git fetch nicole
+git rebase nicole/<pr-branch>
+```
+
+
+
