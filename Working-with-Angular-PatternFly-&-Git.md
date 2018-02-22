@@ -84,7 +84,7 @@ git commit -m "fix(pfFooBar): I fixed some stuff"
  1 file changed, 0 insertions(+), 0 deletions(-)
  create mode 100644 mynewcode.js
 ```
-Now the file is committed.  Notice the commit message is formbated as `fix(pfFooBar): I fixed some stuff`.  We use [git-commit-guidelines](https://github.com/patternfly/angular-patternfly#git-commit-guidelines) to auto-publish changes after a PR is merged.   For example, suppose angular-patternfly is a at version 4.1.3:
+Now the file is committed.  Notice the commit message is formatted as `fix(pfFooBar): I fixed some stuff`.  We use [git-commit-guidelines](https://github.com/patternfly/angular-patternfly#git-commit-guidelines) to auto-publish changes after a PR is merged.   For example, suppose angular-patternfly is a at version 4.1.3:
 <pre>
     fix(...)   would equal 4.1.<b>4</b>  - patch release
     feat(...)  would equal 4.<b>2</b>.3  - minor release
