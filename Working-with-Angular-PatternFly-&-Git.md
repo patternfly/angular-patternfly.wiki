@@ -1,7 +1,7 @@
 ## Prerequisites
 Install [Git](https://git-scm.com/downloads) locally
 
-Review [Git Tutorial](https://try.github.io/levels/1/challenges/1)
+Review Interactive [Git Tutorial](https://try.github.io/levels/1/challenges/1)
 
 ## Clone The Angular-PatternFly repo
 This clones/copies the code in the remote ‘master’ branch of the angular-patternfly git repo., locally:
@@ -153,14 +153,21 @@ So, to summarize the process/flow:
 8.  ```git push -f <remote-fork-name>```
 9. Open a Pull Request              - see next section
 
-
-
-
-
 ### Opening a Pull Request
 
+At this point you have your dev branch on your fork.  To open a pull request you can go to your fork:
+![image](https://user-images.githubusercontent.com/12733153/36549653-50990670-17c1-11e8-82ea-eb615a3e5987.png)
+![image](https://user-images.githubusercontent.com/12733153/36549646-4c682acc-17c1-11e8-967d-3a982bab617f.png)
 
+Or you can always goto https://github.com/patternfly/angular-patternfly/pulls, click on the big green "New Pull Request" button, then make sure you click on the "compare across forks" link.  You shouldn't have to change the first two 'base' dropdowns but change the last two 'head' dropdowns to be your fork and dev branch. Click on the big green "Create Pull Request" button:
+
+![image](https://user-images.githubusercontent.com/12733153/36550181-b00ac138-17c2-11e8-873c-c2134b5eef69.png)
+
+* Be sure to assign Reviewers
+* There is a PR template, please update the Description, add a 'fixes' label. Ex: 'fixes #322' to indicate what Issue this PR addresses (after merge the PR will automatically close the associated Issue).  
+* Check off items in the checklist which apply.  For example, if you have attached screenshots or updated unit tests.   For visual changes be sure to add Chris and/or Coleen.
+* When done, click on the green "Create pull request" button.  This will create the PR and the Reviewers will be notified.
 
 ## Review a Developer’s Code
 
-To run/review a developers code for a PR they created you’ll need to first add their forked a-pf repo
+To run/review a developers code for a PR they created you’ll need to first add their forked a-pf repo. as a remote for your local angular-patternfly repo....
