@@ -181,7 +181,16 @@ Or you can always goto https://github.com/patternfly/angular-patternfly/pulls, c
 
 Unless you are a flawless coder like myself :-) , reviewers are bound to comment and request changes for your PR.  Make and commit additional changes locally.  You can ```push -f <fork-name>``` to get these new commits up to your fork  -the PR will automatically detect changes in the fork.   
 
-Once the PR has been reviewed and approved by at least two reviewers:
+Once the PR has been reviewed and approved by at least two reviewers, you should squash all PR commits into a single commit with appropriate commit msg (fix, feat, chore, etc..).   To squash commits, execute locally:
+
+```
+git rebase --interactive <SHA>, or...
+git rebase -i HEAD~2  -to list last two commits
+```
+
+For more details, please checkout [this nice writeup on git rebase -i](https://robots.thoughtbot.com/git-interactive-rebase-squash-amend-rewriting-history#interactive-rebase)
+
+At this point a repo. maintainer may merge the PR.  Once the PR is merged checkout: https://github.com/patternfly/angular-patternfly/releases and after a few minutes you should see a version bump (assuming you did anything but a `chore(...)` commit.
 
 ## Review a Developer’s Code
 
