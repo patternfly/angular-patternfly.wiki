@@ -35,6 +35,7 @@ origin	git@github.com:patternfly/angular-patternfly.git (push)
 Basically, when git status says `Your branch is up-to-date with 'origin/master'` it means "Your [local] branch is up-to-date with [the remote branch `git@github.com:patternfly/angular-patternfly.git`]".  In the next section, we'll create a dev branch, make some code changes, and push those changes up to your remote forked (copy of) the angular-patternfly repo.
 
 ## Making Changes
+
 At this point you have a local angular-patternfly repo which is tracked/backed by the remote/origin angular-patternfly repo.   First, you want to make sure your local 'master' branch is up-to-date with the remote master.  We do that in two steps:
 
 1. `git fetch origin`   -this will just get the latest metadata from origin/master, does not affect your local branch.
@@ -46,7 +47,7 @@ Once `git status` says your master branch is up to date with origin/master, crea
 git checkout -b myNewFeatureOrFix
 Switched to a new branch 'myNewFeatureOrFix'
 ```
-### Change Some Code
+### Change Some Code (locally)
 Let's create a new file and commit it locally:
 ```
 touch mynewcode.js
@@ -54,7 +55,7 @@ touch mynewcode.js
 This should create a new file.
 ```
 git status
-On branch master
+On branch myNewFeatureOrFix
 Your branch is up-to-date with 'origin/master'.
 
 Untracked files:
@@ -68,7 +69,7 @@ We created a new file, but it is 'untracked' and Git doesn't know anything about
 ```
 git add mynewcode.js 
 angular-patternfly>git status
-On branch master
+On branch myNewFeatureOrFix
 Your branch is up-to-date with 'origin/master'.
 
 Changes to be committed:
@@ -79,23 +80,28 @@ Changes to be committed:
 Now our file is added or ```staged to commit```, let's commit the file locally:
 ```
 git commit -m "fix(pfFooBar): I fixed some stuff"
-[master bfda57dd] fix(pfFooBar): I fixed some stuff
+[myNewFeatureOrFix bfda57dd] fix(pfFooBar): I fixed some stuff
  1 file changed, 0 insertions(+), 0 deletions(-)
  create mode 100644 mynewcode.js
 ```
 Now the file is committed.  Notice the commit message is formbated as `fix(pfFooBar): I fixed some stuff`.  We use [git-commit-guidelines](https://github.com/patternfly/angular-patternfly#git-commit-guidelines) to auto-publish changes after a PR is merged.   For example, suppose angular-patternfly is a at version 4.1.3:
 <pre>
-    fix(...)   would equal 4.1.<b>4</b>   - patch release
+    fix(...)   would equal 4.1.<b>4</b>  - patch release
     feat(...)  would equal 4.<b>2</b>.3  - minor release
     perf(...)  would equal <b>5</b>.0.0  - major release
-    chore(...) would equal 4.1.4 - no version bump
+    chore(...) would equal 4.1.4  - no version bump
 </pre>
 
-### Fork The Angular-PatternFly repo
-Ok, now it gets a little complicated.  So far you have a local dev branch backed by remote angular-patternfly repo.  We could ```git push``` your dev branch to remote angular-patternfly, but if we follow this process all developers would be pushing their dev branches up to remote angular-patternfly, the gold master.  That might lead to a lot of orphaned dev branches in our master repo.
+## Post Your Code for Review
+
+The way you post your code for others to review is by creating a pull request (PR).
+
+Ok, now it gets a little complicated.  So far you have a local dev branch, with one local commit, backed by remote angular-patternfly repo.  We could ```git push``` your dev branch & commit to remote origin/angular-patternfly, but if we follow this process all developers would be pushing their dev branches up to remote angular-patternfly, the gold master.  That might lead to a lot of orphaned dev branches in our master repo.
 
 Instead, the preferred process is to create a remote copy of origin/angular-patternfly  -your 'fork' to work with.
-  
+
+### Fork The Angular-PatternFly repo
+
 Fork'ing a repo. makes a remote copy of a repo., kind of your remote, online copy/sandbox of the original repo.   This is different from Cloning a repo., which also creates a copy, but that copy is downloaded to your local machine, whereas Forking a repo., creates a remote/online copy in GitHub.
 
 Goto https://github.com/patternfly/angular-patternfly and click on the Fork button:
@@ -105,6 +111,55 @@ Goto https://github.com/patternfly/angular-patternfly and click on the Fork butt
 On the next screen choose your github username to create the fork under.   Once the fork is done, you should see your forked repo.  It's title will be '<your-github-username>/angular-patternfly....forked from patternfly/angular-patternfly.
 
 ![image](https://user-images.githubusercontent.com/12733153/36543443-c6318548-17b1-11e8-91c4-7aef424faacf.png)
+
+### Adding Your Fork as a Remote Branch
+
+Now that you have created a fork, you must let your local branch know about it, so it can push and fetch from it.  First, take a look at your local remote branches:
+```
+git remote -v
+origin	git@github.com:patternfly/angular-patternfly.git (fetch)
+origin	git@github.com:patternfly/angular-patternfly.git (push)
+```
+To add my new fork:
+<pre>
+git remote add dave git@github.com:<b>dtaylor113</b>/angular-patternfly.git
+git remote -v
+dave	git@github.com:<b>dtaylor113</b>/angular-patternfly.git (fetch)
+dave	git@github.com:<b>dtaylor113</b>/angular-patternfly.git (push)
+origin	git@github.com:patternfly/angular-patternfly.git (fetch)
+origin	git@github.com:patternfly/angular-patternfly.git (push)
+</pre>
+Now you will be able to push your local changes up to your fork, then create a Pull Request (PR) between your fork and origin/angular-patternfly master.  This way the only time origin/angular-patternfly repo. is changed is after a PR is merged; after all the code has been reviewed and TravisCI tests have been passed.
+
+### Putting It All Together
+
+Let's push your dev branch, which has your code change in a commit, up to dave's fork:
+
+```git push -f dave```
+
+The ```-f``` means `force` -meaning overwrite or create the branch ```myNewFeatureOrFix``` on ```dave```.
+
+![image](https://user-images.githubusercontent.com/12733153/36546278-00a500fe-17b9-11e8-8e6e-ff3e4d26390e.png)
+
+So, to summarize the process/flow:
+
+1. ```git checkout master```        - switch to your local master
+2. ```git fetch origin```           - get latest metadata from origin
+3. ```git rebase origin/master```   - update your local master to origin/master
+4. ```git checkout -b myChanges```  - create dev branch
+5. Make initial changes
+6. ```git add & commit```           - make sure your commit msg adheres to [git-commit-guidelines](https://github.com/patternfly/angular-patternfly#git-commit-guidelines)
+7. Assuming some time has passed as you worked, repeat steps 2 & 3 before pushing your changes to your fork.
+8.  ```git push -f <remote-fork-name>```
+9. Open a Pull Request              - see next section
+
+
+
+
+
+### Opening a Pull Request
+
+
 
 ## Review a Developer’s Code
 
